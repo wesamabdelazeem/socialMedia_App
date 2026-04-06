@@ -1,0 +1,89 @@
+<div class="py-6 sm:py-8 min-h-screen bg-[#f8f9fa] font-sans ">
+    <div class="max-w-[650px] mx-auto px-4 sm:px-0">
+
+        <!-- Create Post Component -->
+        <app-create-posts></app-create-posts>
+
+        <!-- Post Card -->
+        <div class="bg-white rounded-md shadow-sm border border-gray-100 p-4 sm:p-5 mb-6">
+
+            <!-- Post Header -->
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="Author"
+                        class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h3 class="text-[15px] font-medium text-gray-900 leading-tight">Ahmed Abd Al-Muti</h3>
+                        <p class="text-[13px] text-gray-500 font-medium mt-0.5">3 Hours ago</p>
+                    </div>
+                </div>
+                <button
+                    class="text-gray-400 hover:bg-gray-50 hover:text-gray-600 rounded-full pb-3 px-2 transition-colors focus:outline-none">
+                    <span class="text-2xl font-bold tracking-widest leading-none">...</span>
+                </button>
+            </div>
+
+            <!-- Post Text -->
+            <p class="text-[15px] font-medium text-black mb-4 leading-relaxed whitespace-pre-line">Route is an Egyptian
+                IT-Training Center founded in 2012
+                We have identified the unique challenges peop</p>
+
+            <!-- Post Image Placeholder -->
+            <div
+                class="mb-4 rounded-md overflow-hidden bg-[#00427A] flex items-center justify-center p-8 min-h-[350px]">
+                <h1 class="text-white text-6xl md:text-7xl font-extralight tracking-widest"
+                    style="font-family: Arial, sans-serif;">Route</h1>
+                <!-- Dynamic image: <img src="image-path" class="w-full h-auto object-cover"> -->
+            </div>
+
+            <!-- Show Comments Button -->
+            <div class="mb-5 mt-1">
+                <button class="text-[#5956D6] hover:underline text-[15px] font-medium focus:outline-none">show
+                    comments</button>
+            </div>
+
+            <!-- Comments Section Container -->
+            <div class="bg-[#f0f2f5] rounded-lg p-4">
+
+                <!-- Individual Comment -->
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-start gap-2.5">
+                        <img src="https://flowbite.com/docs/images/people/profile-picture-2.jpg" alt="Commenter"
+                            class="w-8 h-8 rounded-full object-cover">
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-0.5">
+                                <span class="text-[14px] font-bold text-black">Michael Gough</span>
+                                <span class="text-[13px] font-medium text-gray-500">Feb. 8, 2022</span>
+                            </div>
+                            <p class="text-[15px] font-medium text-gray-600 leading-snug pe-4">
+                                Very straight-to-point article. Really worth time reading. Thank you! But tools are just
+                                the
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        class="text-gray-400 hover:text-gray-600 rounded-full px-1 pb-2 shrink-0 focus:outline-none">
+                        <span class="text-xl font-bold tracking-widest leading-none">...</span>
+                    </button>
+                </div>
+
+                <!-- Add Comment Input Area -->
+                <div class="relative mt-3 flex items-center">
+                    <input type="text" placeholder="Your comment..."
+                        class="w-full border border-gray-300 rounded-md py-3 pl-3 pr-10 text-[14px] text-gray-700 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white shadow-sm">
+                    <button type="button"
+                        class="absolute right-3 text-[#2463EB] hover:text-blue-700 focus:outline-none shrink-0"
+                        aria-label="Send">
+                        <!-- Paper plane or send icon (custom SVG to match design) -->
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

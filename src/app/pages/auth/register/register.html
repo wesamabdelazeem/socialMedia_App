@@ -1,0 +1,185 @@
+<div class="min-h-screen bg-[#f8f9fa] py-4 sm:py-6 px-4 sm:px-6 lg:px-8 flex flex-col items-center font-sans">
+    <!-- Header -->
+    <div class="mb-6 sm:mb-8 w-full">
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-medium text-blue-700 tracking-tight text-center">Linked
+            Posts</h1>
+    </div>
+
+    <!-- Central Card -->
+    <div class="w-full max-w-[760px] bg-white shadow-sm rounded-md p-4 sm:p-6 md:p-8 border border-gray-100">
+        <h2 class="text-xl sm:text-2xl font-medium text-blue-700 mb-5 sm:mb-6">Register now</h2>
+
+        <form class="flex flex-col gap-4 sm:gap-[18px]" [formGroup]="registerForm" (ngSubmit)="submitform()">
+            <!-- Name -->
+             <div>
+                @let namecontrol=registerForm.get('name');
+                <input type="text" placeholder="Type your name.." formControlName="name"
+                class="w-full border border-gray-200 rounded-md px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white sm:text-[15px]">
+
+                @if(namecontrol?.errors && registerForm.get('name')?.touched){
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                        <ul class="mt-1.5 list-disc list-inside">
+                            @if(namecontrol?.getError('required')){
+                            <li>Name is required</li>
+                            }
+                            @if(namecontrol?.getError('minlength')){
+                                <li>Name must be at least 3 characters.</li>
+                            } 
+                            @if(namecontrol?.getError('maxlength')){
+                                <li>Name cannot exceed 20 characters.</li>
+                            }
+                        </ul>
+                        </div>
+                    </div>
+
+                }
+             </div>
+            
+            <!-- Email -->
+            <div>
+                @let emailcontrol=registerForm.get('email');
+                <input type="email" placeholder="Type your email..." formControlName="email"
+                class="w-full border border-gray-200 rounded-md px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white sm:text-[15px]">
+
+                 @if(emailcontrol?.errors&& emailcontrol?.touched){
+              <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                  <ul class="mt-1.5 list-disc list-inside">
+                    @if(emailcontrol?.getError('required')){
+                      <li>Email is required</li>
+
+                    }
+                     @if(emailcontrol?.getError('email')){
+                        <li>Make sure to include '@' and a domain (like .com)</li>
+                     } 
+                    
+                  </ul>
+                </div>
+              </div>
+
+           }
+            </div>
+            <!-- Password -->
+            <div class="relative">
+                @let passwordcontrol=registerForm.get('password');
+                <input [type]="isPasswordVisible ? 'text' : 'password'" placeholder="Type your password" formControlName="password"
+                    class="w-full border border-gray-200 rounded-md pl-4 pr-10 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white sm:text-[15px]">
+                <button type="button" (click)="togglePasswordVisibility()"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none">
+                    @if (isPasswordVisible) {
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    </svg>
+                    } @else {
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    }
+                </button>
+                @if (passwordcontrol?.errors && passwordcontrol?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+                        <ul class="mt-1.5 list-disc list-inside">
+                                @if(passwordcontrol?.getError('required')){
+                                <li>Password is required</li>
+
+                                }
+                                @if(passwordcontrol?.getError('pattern')){
+                                    <li> Password must start with a capital letter, contain at least one lowercase letter, one number, one special character, and be at least 8 characters long.</li>
+                                } 
+                                
+                        </ul>
+                    </div>
+                    }
+
+
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="relative">
+                @let repasswordcontrol=registerForm.get('rePassword');
+                <input [type]="isConfirmPasswordVisible ? 'text' : 'password'" placeholder="confirm password" formControlName="rePassword"
+                    [class]="{'border-blue-600': repasswordcontrol?.valid && !registerForm.getError('mismatch'), 'border-red-700': (repasswordcontrol?.invalid || registerForm.getError('mismatch')) && repasswordcontrol?.touched}"
+                    class="w-full border border-gray-200 rounded-md pl-4 pr-10 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white sm:text-[15px]">
+                <button type="button" (click)="toggleConfirmPasswordVisibility()"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none">
+                    @if (isConfirmPasswordVisible) {
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    </svg>
+                    } @else {
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    }
+                </button>
+
+                 @if((registerForm.getError('mismatch') || repasswordcontrol?.errors) && repasswordcontrol?.touched){
+                    <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                        <ul class="mt-1.5 list-disc list-inside">
+                            @if(repasswordcontrol?.getError('required')){
+                                <li>Confirm Password Is Required</li>
+                            }
+                             @if(repasswordcontrol?.getError('pattern')){
+                                 <li>Password confirmation is incorrect</li>  
+                            }
+                             @if(registerForm.getError('mismatch')){
+                                 <li>Passwords do not match</li>  
+                            }
+                        </ul>
+                        </div>
+                    </div>  
+                }
+
+
+            </div>
+
+            <!-- Date -->
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="h-[18px] w-[18px] text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </div>                <input type="text" placeholder="Select date" formControlName="dateOfBirth" onfocus="(this.type='date')"
+                    onblur="(this.value == '' ? this.type='text' : this.type='date')"
+                    class="w-full border border-gray-200 rounded-md pl-11 pr-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white sm:text-[15px]">
+            </div>
+
+            <!-- Gender Radio Buttons -->
+            <div class="flex items-center gap-5 mt-2 mb-2 sm:mt-1 sm:mb-1">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input formControlName="gender" type="radio" name="gender" value="male"
+                        class="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 accent-blue-600">
+                    <span class="text-gray-900 text-sm sm:text-[15px] font-medium">Male</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" formControlName="gender" name="gender" value="female" checked
+                        class="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 accent-blue-600">
+                    <span class="text-gray-900 text-sm sm:text-[15px] font-medium">Female</span>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="mt-4 sm:mt-2 text-center sm:text-left">
+                <button type="submit"
+                    class="w-full sm:w-auto bg-[#2463EB] hover:bg-blue-700 text-white font-medium py-[12px] sm:py-[10px] px-8 rounded-md text-[16px] sm:text-[15px] transition-colors focus:outline-none border-0 shadow-sm sm:shadow-none">
+                    Signup
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
